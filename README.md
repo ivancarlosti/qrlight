@@ -14,6 +14,7 @@ else is upstream's work.
 </div>
 
 <!-- buttons -->
+
 [![Stars](https://img.shields.io/github/stars/ivancarlosti/qrlight?label=⭐%20Stars&color=gold&style=flat)](https://github.com/ivancarlosti/qrlight/stargazers)
 [![Watchers](https://img.shields.io/github/watchers/ivancarlosti/qrlight?label=Watchers&style=flat&color=red)](https://github.com/sponsors/ivancarlosti)
 [![Forks](https://img.shields.io/github/forks/ivancarlosti/qrlight?label=Forks&style=flat&color=ff69b4)](https://github.com/sponsors/ivancarlosti)
@@ -97,16 +98,19 @@ any dependency bump; a stale lockfile is how the previous `source-map-js`
 advisory (GHSA-68fv-2mgg-jv7q) survived two copies of the package, one of them
 vulnerable, for several releases.
 
-Four transitive packages are pinned with `overrides` in `pnpm-workspace.yaml`
+Seven transitive packages are pinned with `overrides` in `pnpm-workspace.yaml`
 because the packages consuming them still declare ranges that resolve below the
 patched release:
 
-| Override                                                     | Reason                                                                                                 |
-| ------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------ |
-| `source-map-js` → `^1.2.2`                                   | GHSA-68fv-2mgg-jv7q (high) — patched in 1.2.2, but parents allowed `1.0.0` and the lockfile kept 1.2.1 |
-| `minimatch` → `^11.0.3`                                      | GHSA-g3hv-75wg-m249 (moderate) — `@typescript-eslint/typescript-estree` still allows `<11.0.1`         |
-| `glob@>=11` → `^14.0.3`                                      | GHSA-3g3m-2fjr-6pw4 (moderate) — `workbox-build` asks for `^11`, which is inside the vulnerable range  |
-| `@tailwindcss/typography>postcss-selector-parser` → `^6.1.5` | GHSA-rj75-hqrm-r3gf (moderate) — the plugin pins the vulnerable 6.x line; 7.x is not API compatible    |
+| Override                                                     | Reason                                                                                                                                                                          |
+| ------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `source-map-js` → `^1.2.2`                                   | GHSA-68fv-2mgg-jv7q (high) — patched in 1.2.2, but parents allowed `1.0.0` and the lockfile kept 1.2.1                                                                          |
+| `minimatch` → `^11.0.11`                                     | GHSA-g3hv-75wg-m249 (moderate) — `@typescript-eslint/typescript-estree` still allows `<11.0.1`; also covers GHSA-cf2h-pxjq-68xw (high) and GHSA-c859-jr93-m5j4 (moderate)       |
+| `glob@>=11` → `^14.0.8`                                      | GHSA-3g3m-2fjr-6pw4 (moderate) — `workbox-build` asks for `^11`, which is inside the vulnerable range; also covers GHSA-qxr8-q827-836c and GHSA-c6wh-w8c3-cv3g (moderate)       |
+| `cross-spawn` → `^7.1.2`                                     | GHSA-ghv9-86vm-4v8m (critical) plus GHSA-m6qr-m48x-3xhh and GHSA-w3gc-668g-rf8f (high) — Windows argument injection; ESLint's `execa` chain still resolves the vulnerable 7.0.x |
+| `terser` → `^5.51.4`                                         | GHSA-6jpm-p5cq-9q44 (moderate) — input sourcemap `sourcesContent` leak, reachable through `vite-plugin-pwa → workbox-build → @rollup/plugin-terser` and through the Vite build  |
+| `ws` → `^8.23.1`                                             | GHSA-37g9-w4hg-h9qr (high) — memory exhaustion via unbounded pong responses; `vitest`'s browser runner still asks for `8.22.x`                                                  |
+| `@tailwindcss/typography>postcss-selector-parser` → `^6.1.5` | GHSA-rj75-hqrm-r3gf (moderate) — the plugin pins the vulnerable 6.x line; 7.x is not API compatible                                                                             |
 
 Every override is build-time only; nothing here reaches the bundled application.
 
@@ -293,11 +297,13 @@ for the full attribution. The internal QR renderer, presets, translations and
 test suites come from that project.
 
 <!-- footer -->
+
 ---
 
 ## 🧑‍💻 Consulting and technical support
-* For personal support and queries, please submit a new issue to have it addressed.
-* For commercial related questions, please [**contact me**][ivancarlos] for consulting costs.
+
+- For personal support and queries, please submit a new issue to have it addressed.
+- For commercial related questions, please [**contact me**][ivancarlos] for consulting costs.
 
 [cc]: https://docs.github.com/en/communities/setting-up-your-project-for-healthy-contributions/adding-a-code-of-conduct-to-your-project
 [contributing]: https://docs.github.com/en/articles/setting-guidelines-for-repository-contributors
