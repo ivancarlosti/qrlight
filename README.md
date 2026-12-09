@@ -14,7 +14,6 @@ else is upstream's work.
 </div>
 
 <!-- buttons -->
-
 [![Stars](https://img.shields.io/github/stars/ivancarlosti/qrlight?label=⭐%20Stars&color=gold&style=flat)](https://github.com/ivancarlosti/qrlight/stargazers)
 [![Watchers](https://img.shields.io/github/watchers/ivancarlosti/qrlight?label=Watchers&style=flat&color=red)](https://github.com/sponsors/ivancarlosti)
 [![Forks](https://img.shields.io/github/forks/ivancarlosti/qrlight?label=Forks&style=flat&color=ff69b4)](https://github.com/sponsors/ivancarlosti)
@@ -297,13 +296,11 @@ for the full attribution. The internal QR renderer, presets, translations and
 test suites come from that project.
 
 <!-- footer -->
-
 ---
 
 ## 🧑‍💻 Consulting and technical support
-
-- For personal support and queries, please submit a new issue to have it addressed.
-- For commercial related questions, please [**contact me**][ivancarlos] for consulting costs.
+* For personal support and queries, please submit a new issue to have it addressed.
+* For commercial related questions, please [**contact me**][ivancarlos] for consulting costs.
 
 [cc]: https://docs.github.com/en/communities/setting-up-your-project-for-healthy-contributions/adding-a-code-of-conduct-to-your-project
 [contributing]: https://docs.github.com/en/articles/setting-guidelines-for-repository-contributors
