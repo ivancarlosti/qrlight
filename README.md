@@ -97,7 +97,7 @@ any dependency bump; a stale lockfile is how the previous `source-map-js`
 advisory (GHSA-68fv-2mgg-jv7q) survived two copies of the package, one of them
 vulnerable, for several releases.
 
-Seven transitive packages are pinned with `overrides` in `pnpm-workspace.yaml`
+Eight transitive packages are pinned with `overrides` in `pnpm-workspace.yaml`
 because the packages consuming them still declare ranges that resolve below the
 patched release:
 
@@ -110,6 +110,7 @@ patched release:
 | `terser` → `^5.51.4`                                         | GHSA-6jpm-p5cq-9q44 (moderate) — input sourcemap `sourcesContent` leak, reachable through `vite-plugin-pwa → workbox-build → @rollup/plugin-terser` and through the Vite build  |
 | `ws` → `^8.23.1`                                             | GHSA-37g9-w4hg-h9qr (high) — memory exhaustion via unbounded pong responses; `vitest`'s browser runner still asks for `8.22.x`                                                  |
 | `@tailwindcss/typography>postcss-selector-parser` → `^6.1.5` | GHSA-rj75-hqrm-r3gf (moderate) — the plugin pins the vulnerable 6.x line; 7.x is not API compatible                                                                             |
+| `semver@6` → `6.3.2`, `semver@7` → `7.8.6`                   | GHSA-rfgr-cjwv-66j6 (ReDoS) — transitive ranges still resolved to 6.3.1/7.8.5; patched patch releases keep the 6.x and 7.x APIs intact                                                                                    |
 
 Every override is build-time only; nothing here reaches the bundled application.
 
