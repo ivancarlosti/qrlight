@@ -14,16 +14,7 @@ else is upstream's work.
 </div>
 
 <!-- buttons -->
-[![Stars](https://img.shields.io/github/stars/ivancarlosti/qrlight?label=⭐%20Stars&color=gold&style=flat)](https://github.com/ivancarlosti/qrlight/stargazers)
-[![Watchers](https://img.shields.io/github/watchers/ivancarlosti/qrlight?label=Watchers&style=flat&color=red)](https://github.com/sponsors/ivancarlosti)
-[![Forks](https://img.shields.io/github/forks/ivancarlosti/qrlight?label=Forks&style=flat&color=ff69b4)](https://github.com/sponsors/ivancarlosti)
-[![Downloads](https://img.shields.io/github/downloads/ivancarlosti/qrlight/total?label=Downloads&color=success)](https://github.com/ivancarlosti/qrlight/releases)
-[![GitHub commit activity](https://img.shields.io/github/commit-activity/m/ivancarlosti/qrlight?label=Activity)](https://github.com/ivancarlosti/qrlight/pulse)
-[![GitHub Issues](https://img.shields.io/github/issues/ivancarlosti/qrlight?label=Issues&color=orange)](https://github.com/ivancarlosti/qrlight/issues)  
-[![License](https://img.shields.io/github/license/ivancarlosti/qrlight?label=License)](LICENSE)
-[![GitHub last commit](https://img.shields.io/github/last-commit/ivancarlosti/qrlight?label=Last%20Commit)](https://github.com/ivancarlosti/qrlight/commits)
-[![Security](https://img.shields.io/badge/Security-View%20Here-purple)](https://github.com/ivancarlosti/qrlight/security)
-[![Code of Conduct](https://img.shields.io/badge/Code%20of%20Conduct-2.1-4baaaa)](https://github.com/ivancarlosti/qrlight?tab=coc-ov-file)
+
 <!-- endbuttons -->
 
 ## Features
